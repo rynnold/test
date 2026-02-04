@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>SIMA HABATA - Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(120deg, #1f2f46, #3a5a78, #e6edf3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .poppins-semibold {
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+      font-style: normal;
+    }
+
+
+    /*card login*/
+    .wrapper {
+      width: 1100px;
+      max-width: 95%;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      border-radius: 24px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+      padding: 50px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      /*fraction mendapat 1 bagian ruang yang sama besarnya*/
+      gap: 40px;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* left form*/
+    .left h1 {
+      font-family: "Poppins", sans-serif;
+      font-weight: 800;
+      font-style: normal;
+      text-align: center;
+      font-size: 34px;
+      letter-spacing: 1px;
+      color: #1f2f46;
+      
+    }
+
+    .left p {
+      color: #ffffff;
+      font-size: 14px;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 30px;
+      border: none;
+      outline: none;
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.08);
+      font-size: 14px;
+    }
+
+    .password {
+      position: relative;
+    }
+
+    .password span {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      opacity: 0.6;
+    }
+
+    /*button*/
+    .btn {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 30px;
+      background: #1f2f46;
+      color: #fff;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #2c4566;
+      transform: translateY(-2px);
+    }
+
+    /* button google*/
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 30px 0 20px;
+      font-size: 13px;
+      color: #ebebeb;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #ccc;
+    }
+
+    .divider span {
+      margin: 0 10px;
+    }
+
+    /* ===== GOOGLE LOGIN ===== */
+    .google {
+      display: flex;
+      justify-content: center;
+    }
+
+    .google button {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    /*ilustrasi*/
+    .right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .right img {
+      max-width: 85%;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+    .right p {
+      font-size: 14px;
+      color: #333;
+    }
+
+    .right p b {
+      color: #000;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .right {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <div class="left">
+      <h1>PLEASE SIGN UP</h1>
+      <p>Welcome to SIMA HABATA. Smart meetings start here.</p>
+
+      <div class="form-group">
+        <label for="Username">Username</label>
+        <input type="text" placeholder="Superadmin.id" />
+      </div>
+
+      <div class="form-group password">
+        <label for="password">Password</label>
+        <input type="password" placeholder="Input Password" />
+      </div>
+
+      <button class="btn">
+        Login</button>
+
+      <div class="divider">
+        <span>or continue with</span>
+      </div>
+
+      <div class="google">
+        <button>G</button>
+      </div>
+    </div>
+
+    <!--bagian ilustrasi -->
+    <div class="right">
+      <img src="assets/img/bg.png" alt="Meeting Illustration" />
+
+      <div class="dots">
+        <span></span>
+        <span class="active"></span>
+        <span></span>
+      </div>
+
+      <p>
+        Make your meeting easier and organized with<br /><b>SIMA HABATA</b>
+      </p>
+    </div>
+  </div>
+</body>
+
+</html>
